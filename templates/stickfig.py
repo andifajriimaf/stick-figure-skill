@@ -441,6 +441,11 @@ class FigureChange(Animation):
         self._h1 = h1 + self._shift
         super().begin()
 
+    def get_all_mobjects_to_update(self):
+        # The scene already ticks the figure; ticking the starting copy too would
+        # advance the shared start_talk() clock twice.
+        return []
+
     def interpolate_mobject(self, alpha):
         t = self.rate_func(alpha)
         st = deepcopy(self._s1 if t >= 0.5 else self._s0)
