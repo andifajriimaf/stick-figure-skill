@@ -346,6 +346,10 @@ class StickFigure(VGroup):
         parts = [marker, back, body, head, face, front]
         for m in parts:
             self._to_world(m, st, hip, s, rot)
+        # Cairo keeps drawing the family captured when an animation began, so blank the
+        # old parts instead of only detaching them.
+        for old in self.get_family()[1:]:
+            old.clear_points()
         self.remove(*self.submobjects)
         self.add(*parts)
         return self
