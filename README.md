@@ -5,6 +5,10 @@ TikTok / YouTube Shorts / IG Reels. Works with Claude Code and other agents that
 
 Skill untuk bikin video animasi stick figure (format vertikal 9:16) pakai Manim.
 
+<img src="examples/keluarga.gif" width="270" alt="Contoh hasil: keluarga stick figure">
+
+Contoh di atas dibuat dari [examples/keluarga.py](examples/keluarga.py) (~40 baris): karakter preset, `wave`, `talk` + balon kata, `jump`, `emote`, `float_hearts`, dan properti rumah/pohon/matahari.
+
 ## Features
 
 - Reusable characters: mom, dad, kid, baby, grandma, with accessories (hijab, peci, bun, glasses, cap, tie...)
@@ -53,6 +57,7 @@ manim -qh stick_mom.py NewMom     # final 1080x1920
 | `SKILL.md` | Instructions the agent follows |
 | `templates/stickfig.py` | Character / pose / motion / props library |
 | `templates/stick_mom.py` | Example: "Ibu Baru" (~34 s) |
+| `examples/keluarga.py` | Example: family showcase (~12 s) + `keluarga.gif` preview |
 | `scripts/contact_sheet.py` | Frame grid of a rendered video for visual checks |
 
 ## License
