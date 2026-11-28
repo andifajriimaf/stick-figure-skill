@@ -430,6 +430,7 @@ class FigureChange(Animation):
                  keep_feet=True, **kwargs):
         self._args = dict(pose=pose, expression=expression, facing=facing, keep_feet=keep_feet)
         self._shift = np.zeros(3) if shift is None else np.array(shift, dtype=float)
+        kwargs.setdefault("suspend_mobject_updating", False)  # keep start_talk() flapping
         super().__init__(fig, **kwargs)
 
     def begin(self):
