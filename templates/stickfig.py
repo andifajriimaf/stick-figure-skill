@@ -454,23 +454,27 @@ class FigureChange(Animation):
 
 def mom_figure(scale=1.0, **kw):
     kw.setdefault("accessories", ["bun"])
-    return StickFigure(color=COLORS["mom"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["mom"])
+    return StickFigure(scale=scale, **kw)
 
 
 def mom_hijab_figure(scale=1.0, **kw):
     kw.setdefault("accessories", ["hijab"])
-    return StickFigure(color=COLORS["mom"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["mom"])
+    return StickFigure(scale=scale, **kw)
 
 
 def dad_figure(scale=1.05, **kw):
     kw.setdefault("accessories", ["hair_short"])
-    return StickFigure(color=COLORS["dad"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["dad"])
+    return StickFigure(scale=scale, **kw)
 
 
 def kid_figure(scale=0.7, **kw):
     kw.setdefault("accessories", ["hair_short"])
     kw.setdefault("head_scale", 1.2)
-    return StickFigure(color=COLORS["kid"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["kid"])
+    return StickFigure(scale=scale, **kw)
 
 
 def baby_figure(scale=0.45, **kw):
@@ -478,7 +482,8 @@ def baby_figure(scale=0.45, **kw):
     kw.setdefault("limb_scale", 0.75)
     kw.setdefault("torso_scale", 0.6)
     kw.setdefault("pose", dict(fa=(120, 140), ba=(120, 140), fl=(25, 10), bl=(25, 10)))
-    return StickFigure(color=COLORS["baby"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["baby"])
+    return StickFigure(scale=scale, **kw)
 
 
 def grandma_figure(scale=0.95, **kw):
@@ -486,7 +491,8 @@ def grandma_figure(scale=0.95, **kw):
     kw.setdefault("hijab_color", "#9B8AA6")
     kw.setdefault("pose", "sad")
     kw.setdefault("expression", "happy")
-    return StickFigure(color=COLORS["grandma"], scale=scale, **kw)
+    kw.setdefault("color", COLORS["grandma"])
+    return StickFigure(scale=scale, **kw)
 
 
 # ───────────────────────── Motions (call with the scene) ─────────────────────────
