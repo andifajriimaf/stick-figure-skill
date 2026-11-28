@@ -1,146 +1,116 @@
 ---
 name: stick-figure
-description: Buat animasi stick figure dengan Manim (Python) untuk TikTok/IG Shorts (9:16 vertical). Pakai saat user minta animasi stick figure, karakter garis-garis, animasi sederhana, video shorts dengan karakter kartun garis, atau "bikin stick figure". Output: file .mp4 siap upload.
+description: Make stick-figure animation videos with Manim (Python) for TikTok / YouTube Shorts / IG Reels (9:16, 1080x1920). Use when the user asks for a stick figure animation, a simple cartoon-line character video, an animated short story, or "bikin animasi stick figure". Includes a reusable character library (moms, dads, kids, babies, grandmas, hijab/peci/glasses...), joint-based poses, walk/wave/jump/talk/cry motions, props and speech bubbles. Output is an .mp4 ready to upload.
 ---
 
-# Stick Figure Animation dengan Manim
+# Stick Figure Animation (Manim, 9:16)
 
-Buat animasi stick figure sederhana menggunakan **Manim Community Edition** (Python). Cocok untuk TikTok/IG Shorts (9:16 vertical, 1080x1920).
+Builds short vertical stick-figure videos with **Manim Community Edition** using the
+reusable library `templates/stickfig.py`. Narration text in the examples is Indonesian, but
+the library works for any language.
 
-## Prasyarat
-
-```bash
-pip install manim
-```
-
-Manim otomatis install ffmpeg. Cek dengan `ffmpeg -version`.
-
-## Template yang tersedia
-
-File template ada di `templates/`. Copy ke project kamu, edit, lalu render.
-
-### Template 1: Ibu Baru (stick_mom.py)
-
-Animasi 6 scene (~35 detik) tentang ibu baru yang belajar mengurus anak:
-
-| Scene | Waktu | Isi |
-|---|---|---|
-| 1 | 0-4s | Title "Ibu Baru" + hati |
-| 2 | 4-11s | Ibu menggendong bayi, goyang-gendongan |
-| 3 | 11-17s | Ganti popok, bayi nangis |
-| 4 | 17-24s | Beri susu botol |
-| 5 | 24-32s | Bayi senyum, hati naik, klimaks |
-| 6 | 32-38s | Closing "Karena setiap anak adalah anugerah" |
-
-## Cara pakai
+## Prerequisites
 
 ```bash
-# 1. Copy template ke project
-cp templates/stick_mom.py ~/my-project/stick_mom.py
-
-# 2. Edit scene sesuai kebutuhan (warna, teks, timing)
-
-# 3. Render preview (cepat)
-manim -pql stick_mom.py NewMom
-
-# 4. Render kualitas tinggi
-manim -pqh stick_mom.py NewMom
+# Ubuntu/Debian system libraries Manim needs
+sudo apt-get install -y libcairo2-dev libpango1.0-dev ffmpeg
+pip install manim       # Manim Community Edition >= 0.18
 ```
 
-## Struktur stick figure di Manim
+macOS: `brew install cairo pango ffmpeg && pip install manim`. Check with `manim --version`.
 
-### Buat stick figure ibu
-```python
-def create_mom(self, s=1.0):
-    head = Circle(radius=0.3*s, color="#E84855", stroke_width=5)
-    hair = Arc(radius=0.34*s, start_angle=PI*0.15, angle=PI*0.7,
-               color="#7B4A2D", stroke_width=5)
-    hair.move_to(head.get_center() + UP*0.03*s)
-    bun = Circle(radius=0.1*s, color="#7B4A2D", stroke_width=4)
-    bun.shift(head.get_center() + UP*0.38*s)
-    body = Line(UP*0.3*s, DOWN*0.8*s, color="#E84855", stroke_width=5)
-    l_arm = Line(LEFT*0.02*s+UP*0.1*s, LEFT*0.5*s+DOWN*0.15*s, color="#E84855", stroke_width=5)
-    r_arm = Line(RIGHT*0.02*s+UP*0.1*s, RIGHT*0.5*s+DOWN*0.15*s, color="#E84855", stroke_width=5)
-    l_leg = Line(DOWN*0.8*s, LEFT*0.25*s+DOWN*1.5*s, color="#E84855", stroke_width=5)
-    r_leg = Line(DOWN*0.8*s, RIGHT*0.25*s+DOWN*1.5*s, color="#E84855", stroke_width=5)
-    return VGroup(head, hair, bun, body, l_arm, r_arm, l_leg, r_leg)
-```
+## Workflow (follow these steps in order)
 
-### Buat stick figure bayi
-```python
-def create_baby(self, s=0.5):
-    head = Circle(radius=0.22*s, color="#5BA7D6", stroke_width=4,
-                  fill_color="#FFF8F0", fill_opacity=1)
-    l_eye = Dot(radius=0.03*s, color=BLACK).shift(LEFT*0.07*s + UP*0.02*s)
-    r_eye = Dot(radius=0.03*s, color=BLACK).shift(RIGHT*0.07*s + UP*0.02*s)
-    smile = Arc(radius=0.09*s, start_angle=-PI*0.8, angle=PI*0.6,
-                color=BLACK, stroke_width=2.5)
-    smile.shift(DOWN*0.05*s)
-    body = Line(UP*0.22*s, DOWN*0.35*s, color="#5BA7D6", stroke_width=4)
-    l_arm = Line(LEFT*0.02*s+UP*0.05*s, LEFT*0.2*s+UP*0.25*s, color="#5BA7D6", stroke_width=3)
-    r_arm = Line(RIGHT*0.02*s+UP*0.05*s, RIGHT*0.2*s+UP*0.25*s, color="#5BA7D6", stroke_width=3)
-    l_leg = Line(DOWN*0.35*s, LEFT*0.1*s+DOWN*0.65*s, color="#5BA7D6", stroke_width=3)
-    r_leg = Line(DOWN*0.35*s, RIGHT*0.1*s+DOWN*0.65*s, color="#5BA7D6", stroke_width=3)
-    return VGroup(head, l_eye, r_eye, smile, body, l_arm, r_arm, l_leg, r_leg)
-```
+1. **Storyboard first.** Before writing code, write a short table and show it to the user:
+   scene number, duration, what the characters do, on-screen text. Keep the whole video
+   15-60 s and each scene 3-8 s. Wait for the user to approve or edit it.
+2. **Set up the project.** Copy `templates/stickfig.py`, `scripts/contact_sheet.py` and a
+   template to start from into the working folder. The scene file must sit next to `stickfig.py`.
+3. **Write the scene** with the library (API below). One `Scene` class, one block per
+   storyboard scene, fade everything out before the next scene.
+4. **Draft render** (fast, ~1 min): `manim -ql scene.py MyScene`
+   Do not use `-p`; it tries to open a video player, which fails on servers.
+5. **Check the frames.** Make a contact sheet and look at it:
+   `python contact_sheet.py media/videos/scene/1920p30/MyScene.mp4 --every 1.5`
+   Check that: text is inside the safe area and readable, characters are not cut off,
+   nothing overlaps badly, and timing matches the storyboard. Fix and re-render.
+6. **Final render** only when the user is happy: `manim -qh scene.py MyScene`
+   Output: `media/videos/scene/1920p30/MyScene.mp4`. `vertical_9_16()` fixes the size and
+   frame rate, so draft and final write to the same folder; the final overwrites the draft.
 
-### Buat bentuk hati
-```python
-def heart_shape(self, pos=ORIGIN, s=1.0):
-    left = Circle(radius=0.13*s, color="#E84855", fill_opacity=1, stroke_width=0)
-    right = Circle(radius=0.13*s, color="#E84855", fill_opacity=1, stroke_width=0)
-    left.shift(LEFT*0.1*s + UP*0.06*s)
-    right.shift(RIGHT*0.1*s + UP*0.06*s)
-    tri = Polygon(np.array([-0.23*s, 0.07*s, 0]),
-                  np.array([0.23*s, 0.07*s, 0]),
-                  np.array([0, -0.28*s, 0]),
-                  color="#E84855", fill_opacity=1, stroke_width=0)
-    h = VGroup(left, right, tri)
-    h.move_to(pos)
-    return h
-```
-
-## Config vertical 9:16
+## Library quick start
 
 ```python
-config.pixel_width = 1080
-config.pixel_height = 1920
-config.frame_width = 9
-config.frame_height = 16
-config.frame_rate = 30
+from manim import *
+from stickfig import *
+
+vertical_9_16()                                    # 1080x1920, 30 fps
+
+class Demo(Scene):
+    def construct(self):
+        pal = apply_mood(self, "warm")             # background + palette
+        self.add(ground(-3.5))
+        mom = mom_hijab_figure(scale=2.0).stand_on(-3.5).shift(LEFT * 2)
+        dad = dad_figure(scale=2.0, facing=-1).stand_on(-3.5).shift(RIGHT * 2)
+        self.play(FadeIn(mom), FadeIn(dad), Write(caption("Pagi hari...", color=pal["text"])))
+        wave(self, mom)
+        b = speech_bubble("Sarapan dulu!", mom)
+        self.play(FadeIn(b)); talk(self, mom, 1.2); self.play(FadeOut(b))
+        self.play(dad.change(pose="cheer", expression="laugh"))
+        walk(self, dad, LEFT * 1.5)
 ```
 
-## Animasi umum yang sering dipakai
+## API reference (`stickfig.py`)
 
-| Animasi | Kode | Kegunaan |
+### Layout
+| Function | Use |
+|---|---|
+| `vertical_9_16(fps=30)` | Portrait config. Call once at module level. |
+| `apply_mood(scene, mood)` | `warm`, `happy`, `calm`, `sad`, `tense`, `night`. Returns `{bg, text, accent}`. |
+| `caption(text, color, size, y=None, bold=False)` | Text in the safe area (top by default), auto-shrinks to fit. |
+| `SAFE` | Visible area under the Shorts/TikTok UI: keep text inside `left=-3.9 right=3.0 top=6.3 bottom=-4.6`. |
+| `FONT` | Font for all text. Set `stickfig.FONT = "Poppins"` if installed. |
+
+### Characters
+`StickFigure(color, accessories, expression, pose, facing, scale, hair_color, hijab_color, head_scale, limb_scale, torso_scale)`
+
+Presets: `mom_figure()`, `mom_hijab_figure()`, `dad_figure()`, `kid_figure()`,
+`baby_figure()`, `grandma_figure()`; all accept the same keyword arguments.
+
+- **Accessories:** `bun`, `hair_short`, `hair_long`, `hijab`, `peci`, `cap`, `glasses`, `bow`, `tie`, `mustache`
+- **Expressions:** `neutral`, `happy`, `laugh`, `sad`, `cry`, `surprised`, `angry`, `sleep`, `talk`
+- **Poses:** `stand`, `wave`, `point`, `cheer`, `surprised`, `shrug`, `think`, `hips`, `carry`, `hug`, `sad`, `sit`, `crouch`, `jump`, `walk_a/b`, `run_a/b`. A custom pose is a dict of joint angles, e.g. `dict(fa=(90, 90))` (see the comment above `POSES`).
+- `facing=1` looks right, `-1` looks left.
+
+Methods:
+- `fig.pose(pose=..., expression=..., facing=...)` changes instantly.
+- `self.play(fig.change(pose="point", expression="happy"))` animates the joints.
+- `fig.stand_on(y)` puts the feet on a floor line.
+- Anchors: `fig.head_center()`, `fig.head_top()`, `fig.hand("front"|"back")`, `fig.carry_point()`.
+
+### Motions (pass the scene)
+`wave(scene, fig)`, `walk(scene, fig, RIGHT*2, run=False)`, `jump(scene, fig, height=1)`,
+`talk(scene, fig, 1.5)` (or `start_talk(fig)` / `stop_talk(fig)` around other animations),
+`tremble(scene, fig)`, `cry(scene, fig)`, `float_hearts(scene)`.
+
+### Props
+`heart`, `speech_bubble(text, fig)`, `thought_bubble(text, fig)`, `emote("?" | "!" | "..." | "zzz" | "sweat" | "anger", fig)`,
+`ground`, `bottle`, `phone`, `house`, `tree`, `sun`, `cloud`, `table`, `chair`, `sit_on(fig, chair)`.
+
+## Templates
+
+| File | Scene | What it shows |
 |---|---|---|
-| Fade in | `FadeIn(obj, shift=DOWN*0.3)` | Munculkan objek |
-| Fade out | `FadeOut(obj)` | Hilangkan objek |
-| Write text | `Write(text)` | Tulis teks |
-| Rotate | `Rotate(obj, angle=X*DEGREES, about_point=pivot)` | Goyang/goyang |
-| Shift | `obj.animate.shift(LEFT*1.5)` | Geser objek |
-| Scale | `obj.animate.scale(2)` | Perbesar/perkecil |
-| Create | `Create(arc)` | Gambar garis/arc |
+| `templates/stick_mom.py` | `NewMom` | "Ibu Baru", 6 scenes, ~34 s: walk, carry, diaper change, feeding, climax, closing |
 
 ## Tips
 
-1. **Gunakan `s` (scale factor)** untuk ukuran karakter agar konsisten
-2. **Gunakan `VGroup`** untuk mengelompokkan bagian karakter
-3. **Gunakan `shift()`** untuk memposisikan karakter di layar
-4. **Gunakan `next_to()`** untuk menempatkan objek relatif ke objek lain
-5. **Gunakan `to_edge()`** untuk menempatkan teks di tepi layar
-6. **Render preview dulu** dengan `-pql` sebelum render final `-pqh`
+- Character scale 1.8-2.2 reads well on a phone; babies about 0.4x the parent.
+- Put the floor around `y=-3.5` so feet stay above the bottom UI.
+- Text size 40-56 for narration, 70+ for titles.
+- Keep one idea per scene and end each scene with a fade out.
+- If something looks wrong, check the contact sheet before changing many things at once.
 
-## Cara bikin scene baru
+## References
 
-1. Copy struktur scene yang ada
-2. Buat karakter baru (mom, baby, dll)
-3. Tambahkan teks narasi
-4. Tambahkan animasi (fade in, rotate, shift, dll)
-5. Fade out sebelum scene berikutnya
-
-## Referensi
-
-- [Manim Community Edition Docs](https://docs.manim.community/)
-- [Manim GitHub](https://github.com/ManimCommunity/manim)
-- Template: `templates/stick_mom.py`
+- [Manim Community docs](https://docs.manim.community/)
