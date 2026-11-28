@@ -1,52 +1,60 @@
-# Stick Figure Skill untuk Claude Code
+# Stick Figure Skill
 
-Skill Claude Code untuk membuat animasi stick figure dengan Manim (Python).
+An agent skill (`SKILL.md`) for making stick-figure animation videos with Manim, in 9:16 for
+TikTok / YouTube Shorts / IG Reels. Works with Claude Code and other agents that read `SKILL.md`.
+
+Skill untuk bikin video animasi stick figure (format vertikal 9:16) pakai Manim.
+
+## Features
+
+- Reusable characters: mom, dad, kid, baby, grandma, with accessories (hijab, peci, bun, glasses, cap, tie...)
+- 9 facial expressions and 15+ joint-based poses that animate smoothly
+- Motions: walk, run, wave, jump, talk, cry, tremble, floating hearts
+- Props: speech/thought bubbles, house, tree, sun, cloud, table, chair, phone, bottle
+- Safe-area captions so text is not covered by the Shorts/TikTok UI
+- Storyboard -> draft render -> frame check -> final render workflow for the agent
 
 ## Install
 
 ```bash
-# Clone repo
 git clone https://github.com/andifajriimaf/stick-figure-skill.git
-
-# Copy ke Claude Code skills
 cp -r stick-figure-skill ~/.claude/skills/stick-figure
 ```
 
-Atau lewat plugin marketplace (kalau sudah publish):
-```
-/plugin marketplace add andifajriimaf/stick-figure-skill
-/plugin install stick-figure@stick-figure-skill
-```
+## Usage
 
-## Cara pakai
+In Claude Code, ask for example:
 
-Di Claude Code, ketik:
-```
-/stick-figure bikin animasi ibu baru
-```
-
-Atau bilau langsung:
 ```
 Bikin animasi stick figure buat TikTok tentang ibu baru mengurus anak
 ```
 
-## Yang bisa dibuat
+The agent proposes a storyboard first, then writes and renders the scene.
 
-- Animasi stick figure karakter (ibu, bayi, dll)
-- Scene dengan teks narasi Indonesia
-- Format vertical 9:16 (1080x1920) untuk TikTok/IG Shorts
-- Durasi 15-60 detik
+Manual render of the included template:
 
-## Prasyarat
+```bash
+cd templates
+manim -ql stick_mom.py NewMom     # quick draft
+manim -qh stick_mom.py NewMom     # final 1080x1920
+```
 
-- Python 3.8+
+## Requirements
+
+- Python 3.9+
 - Manim Community Edition (`pip install manim`)
-- ffmpeg (auto-install oleh Manim)
+- Cairo, Pango and ffmpeg (Ubuntu: `sudo apt-get install libcairo2-dev libpango1.0-dev ffmpeg`)
+- `scripts/contact_sheet.py` uses PyAV and Pillow, which are installed with Manim
 
-## Template
+## Files
 
-File `templates/stick_mom.py` berisi template animasi 6 scene (~35 detik) tentang ibu baru.
+| Path | Purpose |
+|---|---|
+| `SKILL.md` | Instructions the agent follows |
+| `templates/stickfig.py` | Character / pose / motion / props library |
+| `templates/stick_mom.py` | Example: "Ibu Baru" (~34 s) |
+| `scripts/contact_sheet.py` | Frame grid of a rendered video for visual checks |
 
-## Lisensi
+## License
 
 MIT
