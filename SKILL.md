@@ -24,18 +24,19 @@ macOS: `brew install cairo pango ffmpeg && pip install manim`. Check with `manim
 1. **Storyboard first.** Before writing code, write a short table and show it to the user:
    scene number, duration, what the characters do, on-screen text. Keep the whole video
    15-60 s and each scene 3-8 s. Wait for the user to approve or edit it.
-2. **Set up the project.** Copy `templates/stickfig.py` (and a template to start from) into
-   the working folder. The scene file must sit next to `stickfig.py`.
+2. **Set up the project.** Copy `templates/stickfig.py`, `scripts/contact_sheet.py` and a
+   template to start from into the working folder. The scene file must sit next to `stickfig.py`.
 3. **Write the scene** with the library (API below). One `Scene` class, one block per
    storyboard scene, fade everything out before the next scene.
 4. **Draft render** (fast, ~1 min): `manim -ql scene.py MyScene`
    Do not use `-p`; it tries to open a video player, which fails on servers.
 5. **Check the frames.** Make a contact sheet and look at it:
-   `python scripts/contact_sheet.py media/videos/scene/1920p15/MyScene.mp4 --every 1.5`
+   `python contact_sheet.py media/videos/scene/1920p30/MyScene.mp4 --every 1.5`
    Check that: text is inside the safe area and readable, characters are not cut off,
    nothing overlaps badly, and timing matches the storyboard. Fix and re-render.
 6. **Final render** only when the user is happy: `manim -qh scene.py MyScene`
-   Output: `media/videos/scene/1920p60/MyScene.mp4` (the folder name follows the frame rate).
+   Output: `media/videos/scene/1920p30/MyScene.mp4`. `vertical_9_16()` fixes the size and
+   frame rate, so draft and final write to the same folder; the final overwrites the draft.
 
 ## Library quick start
 
